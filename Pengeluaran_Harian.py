@@ -1,21 +1,32 @@
+
+from datetime import date
+
 print("===================================")
-print(" PENGELUARAN HARIAN MAHASISWA")
+print("   PENGELUARAN HARIAN MAHASISWA")
 print("===================================")
 
+# Input data mahasiswa
 nama = input("Masukkan nama mahasiswa: ")
+uang_saku = int(input("Masukkan uang saku hari ini: Rp "))
 
-uang_saku = int(input("Masukkan uang saku hari ini: "))
+# Input pengeluaran
+makan = int(input("Pengeluaran makan: Rp "))
+transportasi = int(input("Pengeluaran transportasi: Rp "))
+jajan = int(input("Pengeluaran jajan: Rp "))
+lainnya = int(input("Pengeluaran lainnya: Rp "))
 
-makan = int(input("Pengeluaran makan: "))
-transportasi = int(input("Pengeluaran transportasi: "))
-jajan = int(input("Pengeluaran jajan: "))
-lainnya = int(input("Pengeluaran lainnya: "))
-
+# Menghitung total pengeluaran
 total = makan + transportasi + jajan + lainnya
 
+# Menghitung sisa uang
 sisa = uang_saku - total
 
+# Menghitung persentase pengeluaran
+persentase = (total / uang_saku) * 100
+
+# Menampilkan hasil
 print("\n========== HASIL ==========")
+print("Tanggal:", date.today())
 print("Nama:", nama)
 print("Uang saku: Rp", uang_saku)
 
@@ -28,6 +39,7 @@ print("Lainnya: Rp", lainnya)
 print("\nTotal pengeluaran: Rp", total)
 print("Sisa uang: Rp", sisa)
 
+# Menentukan status pengeluaran
 if total > uang_saku:
     print("Status: Pengeluaran melebihi uang saku!")
 elif total == uang_saku:
@@ -35,8 +47,7 @@ elif total == uang_saku:
 else:
     print("Status: Pengeluaran masih aman.")
 
-if uang_saku > 0:
-    persentase = (total / uang_saku) * 100
-    print("Persentase penggunaan uang:", persentase, "%")
+print("Persentase penggunaan uang:",
+      round(persentase, 2), "%")
 
 print("===========================")
