@@ -1,0 +1,42 @@
+print("===================================")
+print(" PENGELUARAN HARIAN MAHASISWA")
+print("===================================")
+
+nama = input("Masukkan nama mahasiswa: ")
+
+uang_saku = int(input("Masukkan uang saku hari ini: "))
+
+makan = int(input("Pengeluaran makan: "))
+transportasi = int(input("Pengeluaran transportasi: "))
+jajan = int(input("Pengeluaran jajan: "))
+lainnya = int(input("Pengeluaran lainnya: "))
+
+total = makan + transportasi + jajan + lainnya
+
+sisa = uang_saku - total
+
+print("\n========== HASIL ==========")
+print("Nama:", nama)
+print("Uang saku: Rp", uang_saku)
+
+print("\nRincian Pengeluaran:")
+print("Makan: Rp", makan)
+print("Transportasi: Rp", transportasi)
+print("Jajan: Rp", jajan)
+print("Lainnya: Rp", lainnya)
+
+print("\nTotal pengeluaran: Rp", total)
+print("Sisa uang: Rp", sisa)
+
+if total > uang_saku:
+    print("Status: Pengeluaran melebihi uang saku!")
+elif total == uang_saku:
+    print("Status: Uang saku habis.")
+else:
+    print("Status: Pengeluaran masih aman.")
+
+if uang_saku > 0:
+    persentase = (total / uang_saku) * 100
+    print("Persentase penggunaan uang:", persentase, "%")
+
+print("===========================")
